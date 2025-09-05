@@ -1,26 +1,39 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { Admin, Resource, ListGuesser, EditGuesser, ShowGuesser } from 'react-admin';
+import { dataProvider } from './dataProvider';
+import { authProvider } from './authProvider';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const App = () => (
+  <Admin
+    dataProvider={dataProvider}
+    authProvider={authProvider}
+    title="Musically Admin Panel"
+  >
+    {/* Standard CRUD Resources */}
+    <Resource
+      name="users"
+      list={ListGuesser}
+      show={ShowGuesser}
+      options={{ label: 'Users' }}
+    />
+    
+    <Resource
+      name="content"
+      list={ListGuesser}
+      show={ShowGuesser}
+      edit={EditGuesser}
+      options={{ label: 'Content' }}
+    />
+    
+    <Resource
+      name="admins"
+      list={ListGuesser}
+      show={ShowGuesser}
+      create={EditGuesser}
+      edit={EditGuesser}
+      options={{ label: 'Admin Users' }}
+    />
+  </Admin>
+);
 
 export default App;
